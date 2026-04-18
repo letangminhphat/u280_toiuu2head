@@ -1,0 +1,79 @@
+============================================================
+BERT FPGA EXECUTION REPORT
+============================================================
+Generated at        : 2026-04-11 12:29:16
+Host                : hacc-u280-1
+Device              : device_index=0
+Kernel              : bert_base_top
+Argument count      : 25
+
+Run configuration
+-----------------
+xclbin             : "/home/truongnh/minhphat/u280/./bert_base_top.xclbin"
+weights_dir        : "/home/truongnh/minhphat/u280/./weights_exact"
+output.bin         : "/home/truongnh/minhphat/u280/./output_hidden_u280.bin"
+report.txt         : "/home/truongnh/minhphat/u280/./report_u280.txt"
+NUM_LAYERS         : 12
+SEQ_LEN            : 128
+HIDDEN             : 768
+FFN_DIM            : 3072
+NUM_HEADS          : 12
+HEAD_DIM           : 64
+PACK_SIZE          : 16
+TOKEN_WORDS        : 6144
+Real tokens        : 12
+Kernel timeout     : 600000 ms
+
+Kernel group_id / buffer bytes
+------------------------------
+ 0  input_ids              group_id=0   bytes=512 (512 B)
+1   token_type_ids         group_id=0   bytes=512 (512 B)
+2   attention_mask         group_id=0   bytes=512 (512 B)
+3   token_emb              group_id=1   bytes=93763584 (89.42 MiB)
+4   pos_emb                group_id=1   bytes=1572864 (1.50 MiB)
+5   seg_emb                group_id=1   bytes=6144 (6.00 KiB)
+6   emb_gamma              group_id=1   bytes=3072 (3.00 KiB)
+7   emb_beta               group_id=1   bytes=3072 (3.00 KiB)
+8   attn_q_w_all           group_id=2   bytes=28311552 (27.00 MiB)
+9   attn_q_b_all           group_id=3   bytes=36864 (36.00 KiB)
+10  attn_k_w_all           group_id=2   bytes=28311552 (27.00 MiB)
+11  attn_k_b_all           group_id=3   bytes=36864 (36.00 KiB)
+12  attn_v_w_all           group_id=2   bytes=28311552 (27.00 MiB)
+13  attn_v_b_all           group_id=3   bytes=36864 (36.00 KiB)
+14  attn_o_w_all           group_id=2   bytes=28311552 (27.00 MiB)
+15  attn_o_b_all           group_id=3   bytes=36864 (36.00 KiB)
+16  attn_norm_gamma_all    group_id=4   bytes=36864 (36.00 KiB)
+17  attn_norm_beta_all     group_id=4   bytes=36864 (36.00 KiB)
+18  ffn_up_w_all           group_id=5   bytes=113246208 (108.00 MiB)
+19  ffn_up_b_all           group_id=6   bytes=147456 (144.00 KiB)
+20  ffn_down_w_all         group_id=5   bytes=113246208 (108.00 MiB)
+21  ffn_down_b_all         group_id=6   bytes=36864 (36.00 KiB)
+22  ffn_norm_gamma_all     group_id=7   bytes=36864 (36.00 KiB)
+23  ffn_norm_beta_all      group_id=7   bytes=36864 (36.00 KiB)
+24  output_hidden          group_id=0   bytes=393216 (384.00 KiB)
+
+Transfer summary
+----------------
+Total H2D bytes      : 435568128 (415.39 MiB)
+Total D2H bytes      : 393216 (384.00 KiB)
+
+Timing summary
+--------------
+File loading         : 4734.228 ms
+BO allocation        : 422.269 ms
+Host to device sync  : 133.988 ms
+Kernel execution     : 12666.507 ms
+Device to host sync  : 0.368 ms
+End-to-end total     : 24545.802 ms
+
+Output validation
+-----------------
+Output elements      : 98304
+Output bytes         : 393216 (384.00 KiB)
+Min                  : -8.35199451
+Max                  : 3.82759953
+Mean                 : -0.00770905
+RMS                  : 0.38651562
+L1 norm              : 24016.74221649
+Weighted checksum    : -35621895.15348561
+output[CLS,0:8]      : [ -0.358682 0.228149 -0.304608 -0.189016 0.045829 -0.371054 0.109571 0.345869 ]

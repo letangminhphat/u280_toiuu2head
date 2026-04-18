@@ -1,0 +1,79 @@
+============================================================
+U280 BERT BENCHMARK
+============================================================
+
+Paths
+-----
+xclbin                            /home/truongnh/minhphat-main/./bert_base_top2.xclbin
+weights_dir                       /home/truongnh/minhphat-main/./weights_exact
+runtime_cache                     /home/truongnh/minhphat-main/./weights_exact/u280_runtime_cache_v1.bin
+output_bin                        /home/truongnh/minhphat-main/./output_hidden_u280.bin
+benchmark_txt                     /home/truongnh/minhphat-main/./output_hidden_u280_benchmark.txt
+
+Run Setup
+---------
+device_index                      0
+kernel                            bert_base_top
+kernel_runs                       1
+cache_status                      cache rebuilt
+weights_loaded_once               yes
+h2d_transferred_once              yes
+
+Workload
+--------
+batch_size                        1
+seq_len                           128
+real_tokens                       128
+hidden                            768
+ffn_dim                           3072
+layers                            12
+num_heads                         12
+precision                         fp32 weights/activations, int32 ids/mask
+
+Memory / Transfer
+-----------------
+token_input_bytes                 1536 (1.50 KiB)
+model_parameter_bytes             435566592 (415.39 MiB)
+total_h2d_bytes                   435568128 (415.39 MiB)
+output_bytes                      393216 (384.00 KiB)
+
+Timing (ms)
+-----------
+device_open_ms                    140.730
+xclbin_load_ms                    7063.571
+kernel_create_ms                  55.285
+file_load_ms                      10469.490
+bo_alloc_ms                       146.897
+h2d_once_ms                       123.041
+launch_setup_total_ms             0.106
+launch_setup_avg_ms               0.106
+kernel_total_ms                   930.230
+kernel_first_ms                   930.230
+kernel_avg_ms                     930.230
+kernel_steady_avg_ms              930.230
+kernel_min_ms                     930.230
+kernel_max_ms                     930.230
+d2h_sync_ms                       0.132
+output_copy_ms                    0.132
+save_bin_ms                       86.127
+cold_total_ms                     19015.813
+
+Kernel Runs
+-----------
+run                               setup_ms | kernel_ms
+1                                 0.106 | 930.230
+
+Paper-Style Speed Table
+-----------------------
+latency_basis                     batch=1, seq_len=128
+kernel_time_definition            run.start() -> run.wait()
+steady_state_definition           single run
+steady_kernel_seq_per_s           1.075003
+steady_kernel_tokens_per_s(seq_len)137.600
+steady_kernel_tokens_per_s(real_tokens)137.600
+cold_total_seq_per_s              0.052588
+cold_total_tokens_per_s(seq_len)  6.731
+h2d_effective_GiB_s               3.296909
+d2h_effective_GiB_s               2.776639
+model_size_MiB                    415.389
+output_size_KiB                   384.000
